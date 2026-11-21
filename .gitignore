@@ -1,0 +1,12 @@
+# System & Temp files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+__pycache__/
+
+# Scratch scripts
+build_single.py
+capture_all_slides.py
+verify_and_capture.py
+slide_screenshots/
