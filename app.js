@@ -430,13 +430,13 @@
       { cls: 'kpi-green', l: 'Discounts > 25% Cap', v: fmtNum(cs.over25), b: '100% Policy OK', s: `${cs.belowCostCount} orders sold below cost` }
     ].map(k => `<div class="kpi-card ${k.cls}"><div class="kpi-header-row"><span class="kpi-label">${k.l}</span><span class="kpi-delta-badge">${k.b}</span></div><div class="kpi-value">${k.v}</div><span class="kpi-sub">${k.s}</span></div>`).join('');
 
-    const vars = Object.entries(cs.variantMap).sort((a, b) => b[1] - a[1]);
+    const vars = Object.entries(cs.variantMap).sort((a, b) => b[1] - a[1]).reverse();
     renderChart('s3-clean-chart', tc => ({
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: p => ttCard(vars[p[0].dataIndex][0], 'Non-standard raw category spelling fixed in JavaScript.', [{ color: '#D97706', label: 'Raw Rows', value: fmtNum(vars[p[0].dataIndex][1]) }]) },
       grid: { left: 105, right: 18, top: 14, bottom: 24 },
       xAxis: { type: 'value', axisLabel: { color: tc.text }, splitLine: { lineStyle: { color: tc.grid } } },
-      yAxis: { type: 'category', data: vars.map(v => v[0]).reverse(), axisLabel: { color: tc.text, fontSize: 10.5 } },
-      series: [{ type: 'bar', barMaxWidth: 18, itemStyle: { color: '#D97706', borderRadius: [0, 4, 4, 0] }, data: vars.map(v => v[1]).reverse() }]
+      yAxis: { type: 'category', data: vars.map(v => v[0]), axisLabel: { color: tc.text, fontSize: 10.5 } },
+      series: [{ type: 'bar', barMaxWidth: 18, itemStyle: { color: '#D97706', borderRadius: [0, 4, 4, 0] }, data: vars.map(v => v[1]) }]
     }), vars.length > 0);
     document.getElementById('s3-ins-clean').innerHTML = `Standardized <strong>${fmtNum(cs.messyCatCount)}</strong> inconsistent category rows into 3 clean groups (Meals, Snacks, Beverages).`;
   }
@@ -478,13 +478,14 @@
   function renderSlide5(rows, s) {
     const pm = [...groupBy(rows, r => r.ProductName).values()].sort((a, b) => b.profit - a.profit);
     const list = state.s5BottomMode ? [...pm].slice(-5).reverse() : pm.slice(0, 5);
+    const chartList = [...list].reverse();
     renderChart('s5-rank', tc => ({
-      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: p => { const d = list[p[0].dataIndex]; return ttCard(d.key, `${d.cat} · ${fmtNum(d.units)} items sold.`, [{ color: CAT_COLORS[d.cat], label: 'Total Profit', value: fmtINR(d.profit) }, { label: 'Profit / ₹100', value: `₹${d.marginPct.toFixed(1)}` }, { label: 'Revenue', value: fmtINR(d.rev) }]); } },
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: p => { const d = chartList[p[0].dataIndex]; return ttCard(d.key, `${d.cat} · ${fmtNum(d.units)} items sold.`, [{ color: CAT_COLORS[d.cat], label: 'Total Profit', value: fmtINR(d.profit) }, { label: 'Profit / ₹100', value: `₹${d.marginPct.toFixed(1)}` }, { label: 'Revenue', value: fmtINR(d.rev) }]); } },
       grid: { left: 155, right: 18, top: 14, bottom: 24 },
       xAxis: { type: 'value', axisLabel: { color: tc.text, formatter: v => fmtINR(v, true) }, splitLine: { lineStyle: { color: tc.grid } } },
-      yAxis: { type: 'category', data: list.map(d => d.key).reverse(), axisLabel: { color: tc.text, fontSize: 10.5 } },
-      series: [{ type: 'bar', barMaxWidth: 24, itemStyle: { borderRadius: [0, 5, 5, 0], color: p => (state.s5BottomMode ? '#DC2626' : CAT_COLORS[list[list.length - 1 - p.dataIndex].cat]) }, data: list.map(d => Math.round(d.profit)).reverse() }]
-    }), list.length > 0, p => { state.filters.product = (state.filters.product === p.name) ? '' : p.name; document.getElementById('f-prod').value = state.filters.product; renderAll(); });
+      yAxis: { type: 'category', data: chartList.map(d => d.key), axisLabel: { color: tc.text, fontSize: 10.5 } },
+      series: [{ type: 'bar', barMaxWidth: 24, itemStyle: { borderRadius: [0, 5, 5, 0], color: p => (state.s5BottomMode ? '#DC2626' : CAT_COLORS[chartList[p.dataIndex].cat]) }, data: chartList.map(d => Math.round(d.profit)) }]
+    }), chartList.length > 0, p => { state.filters.product = (state.filters.product === p.name) ? '' : p.name; document.getElementById('f-prod').value = state.filters.product; renderAll(); });
 
     const medU = pm.length ? [...pm].sort((a, b) => a.units - b.units)[Math.floor(pm.length / 2)].units : 500;
     const medM = pm.length ? [...pm].sort((a, b) => a.marginPct - b.marginPct)[Math.floor(pm.length / 2)].marginPct : 40;
@@ -521,13 +522,13 @@
       ]
     }), rows.length > 0, p => toggleSet(state.filters.discBands, p.name));
 
-    const pm = [...groupBy(rows, r => r.ProductName).values()].filter(p => p.belowCost > 0).sort((a, b) => b.belowCost - a.belowCost).slice(0, 8);
+    const pm = [...groupBy(rows, r => r.ProductName).values()].filter(p => p.belowCost > 0).sort((a, b) => b.belowCost - a.belowCost).slice(0, 8).reverse();
     renderChart('s6-loss', tc => ({
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: p => { const d = pm[p[0].dataIndex]; return ttCard(d.key, 'Orders sold below food production cost after discounts.', [{ color: '#DC2626', label: 'Loss Orders', value: fmtNum(d.belowCost) }, { label: 'Avg Discount', value: fmtPct(d.avgDisc) }]); } },
       grid: { left: 145, right: 18, top: 14, bottom: 24 },
       xAxis: { type: 'value', axisLabel: { color: tc.text }, splitLine: { lineStyle: { color: tc.grid } } },
-      yAxis: { type: 'category', data: pm.map(d => d.key).reverse(), axisLabel: { color: tc.text, fontSize: 10.5 } },
-      series: [{ type: 'bar', barMaxWidth: 20, itemStyle: { color: '#DC2626', borderRadius: [0, 4, 4, 0] }, data: pm.map(d => d.belowCost).reverse() }]
+      yAxis: { type: 'category', data: pm.map(d => d.key), axisLabel: { color: tc.text, fontSize: 10.5 } },
+      series: [{ type: 'bar', barMaxWidth: 20, itemStyle: { color: '#DC2626', borderRadius: [0, 4, 4, 0] }, data: pm.map(d => d.belowCost) }]
     }), pm.length > 0);
 
     renderStory('s6-story', {
