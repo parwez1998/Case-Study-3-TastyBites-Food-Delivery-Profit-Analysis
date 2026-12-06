@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,20 +11,26 @@
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script>if (typeof window.Papa === 'undefined') { document.write('<script src="./lib/papaparse.min.js"><\/script>'); }</script>
 </head>
+
 <body class="zoom-level-100">
 
   <div id="app-container">
     <!-- HEADER -->
     <header id="app-header">
       <div class="header-left">
-        <div class="brand-wrap"><div class="brand-icon">TB</div><span>TastyBites Pricing</span></div>
-        <div class="data-status-badge"><span class="status-dot"></span><span id="data-status-text">Loading tastybites_orders.csv...</span></div>
+        <div class="brand-wrap">
+          <div class="brand-icon">TB</div><span>TastyBites Pricing</span>
+        </div>
+        <div class="data-status-badge"><span class="status-dot"></span><span id="data-status-text">Loading
+            tastybites_orders.csv...</span></div>
       </div>
       <div class="header-right">
-        <button class="hdr-btn active-toggle" id="btn-explain-simply" title="Toggle plain English labels (ON) vs analyst terms (OFF)">💡 Explain Simply: ON</button>
+        <button class="hdr-btn active-toggle" id="btn-explain-simply"
+          title="Toggle plain English labels (ON) vs analyst terms (OFF)">💡 Explain Simply: ON</button>
         <button class="hdr-btn" id="btn-glossary">📖 Glossary</button>
         <button class="hdr-btn" id="btn-toggle-slicers">☰ Filters</button>
-        <div class="zoom-group"><button id="btn-zoom-out">A-</button><span class="zoom-val" id="zoom-val-label">100%</span><button id="btn-zoom-in">A+</button></div>
+        <div class="zoom-group"><button id="btn-zoom-out">A-</button><span class="zoom-val"
+            id="zoom-val-label">100%</span><button id="btn-zoom-in">A+</button></div>
         <button class="hdr-btn meeting-mode-pill" id="btn-meeting-mode" title="Meeting Mode (M)">🎥 Meet</button>
         <button class="hdr-btn" id="btn-theme-toggle">🌓</button>
         <button class="hdr-btn" id="btn-notes" title="Notes (N)">📝 Notes</button>
@@ -38,17 +45,43 @@
     <div id="deck-viewport">
       <!-- FILTER RAIL -->
       <aside id="slicer-panel">
-        <div class="slicer-header"><span class="slicer-title">🎛️ Filters</span><button class="slicer-reset-btn" id="btn-reset-filters">Reset</button></div>
-        <div class="slicer-counter-box"><span>Showing</span><span id="slicer-row-counter">14,070 of 14,070 orders</span></div>
+        <div class="slicer-header"><span class="slicer-title">🎛️ Filters</span><button class="slicer-reset-btn"
+            id="btn-reset-filters">Reset</button></div>
+        <div class="slicer-counter-box"><span>Showing</span><span id="slicer-row-counter">14,070 of 14,070 orders</span>
+        </div>
         <div class="active-filter-pills" id="active-filter-pills"></div>
 
-        <div class="slicer-group"><div class="slicer-label"><span>Category</span><span>Click to focus</span></div><div class="chip-group" id="f-cat"></div></div>
-        <div class="slicer-group"><div class="slicer-label"><span>Product (24 Items)</span></div><input type="text" class="slicer-select" id="f-prod-search" placeholder="Search product..." style="margin-bottom:4px;"><select class="slicer-select" id="f-prod"><option value="">All 24 Products</option></select></div>
-        <div class="slicer-group"><div class="slicer-label"><span>Discount Band</span></div><div class="chip-group" id="f-disc"></div></div>
-        <div class="slicer-group"><div class="slicer-label"><span>Customer Type</span></div><div class="chip-group" id="f-cust"></div></div>
-        <div class="slicer-group"><div class="slicer-label"><span>Payment Mode</span></div><div class="chip-group" id="f-pay"></div></div>
-        <div class="slicer-group"><div class="slicer-label"><span>Order Year</span></div><div class="chip-group" id="f-year"></div></div>
-        <div class="slicer-group"><div class="slicer-label"><span>Day Type</span></div><div class="chip-group" id="f-day"></div></div>
+        <div class="slicer-group">
+          <div class="slicer-label"><span>Category</span><span>Click to focus</span></div>
+          <div class="chip-group" id="f-cat"></div>
+        </div>
+        <div class="slicer-group">
+          <div class="slicer-label"><span>Product (24 Items)</span></div><input type="text" class="slicer-select"
+            id="f-prod-search" placeholder="Search product..." style="margin-bottom:4px;"><select class="slicer-select"
+            id="f-prod">
+            <option value="">All 24 Products</option>
+          </select>
+        </div>
+        <div class="slicer-group">
+          <div class="slicer-label"><span>Discount Band</span></div>
+          <div class="chip-group" id="f-disc"></div>
+        </div>
+        <div class="slicer-group">
+          <div class="slicer-label"><span>Customer Type</span></div>
+          <div class="chip-group" id="f-cust"></div>
+        </div>
+        <div class="slicer-group">
+          <div class="slicer-label"><span>Payment Mode</span></div>
+          <div class="chip-group" id="f-pay"></div>
+        </div>
+        <div class="slicer-group">
+          <div class="slicer-label"><span>Order Year</span></div>
+          <div class="chip-group" id="f-year"></div>
+        </div>
+        <div class="slicer-group">
+          <div class="slicer-label"><span>Day Type</span></div>
+          <div class="chip-group" id="f-day"></div>
+        </div>
         <div class="slicer-group">
           <div class="slicer-label"><span>Blank Discount Rule</span></div>
           <label style="font-size:11.5px; display:flex; align-items:center; gap:6px; cursor:pointer;">
@@ -66,27 +99,64 @@
           <div class="hero-banner-container">
             <span class="hero-tag">TastyBites Food Delivery · 2-Year Product Pricing & Profit Study</span>
             <h1 class="hero-title">Fixing Hidden Profit Drains & Smarter Discounts Across 24 Menu Items</h1>
-            <p class="hero-subtitle">TastyBites operates across multiple cities. Some popular menu items sell heavily but earn tiny profit, while others drive most of the bottom line. This deck finds the profit drains and builds safer pricing and bundle rules without losing customers.</p>
+            <p class="hero-subtitle">TastyBites operates across multiple cities. Some popular menu items sell heavily
+              but earn tiny profit, while others drive most of the bottom line. This deck finds the profit drains and
+              builds safer pricing and bundle rules without losing customers.</p>
           </div>
           <div class="grid-3-col">
-            <div class="card"><div class="card-header"><h3 class="card-title"><span>🎯 3 Core Goals</span></h3></div>
-              <ul class="story-bullets"><li><strong>Spot Winners & Drains:</strong> Separate high-profit stars from low-profit volume traps.</li><li><strong>Measure Discount Damage:</strong> See where markdowns wipe out profit margin.</li><li><strong>Grow Total Profit:</strong> Recommend safe price tweaks (≤10%) and meal bundles.</li></ul>
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><span>🎯 3 Core Goals</span></h3>
+              </div>
+              <ul class="story-bullets">
+                <li><strong>Spot Winners & Drains:</strong> Separate high-profit stars from low-profit volume traps.
+                </li>
+                <li><strong>Measure Discount Damage:</strong> See where markdowns wipe out profit margin.</li>
+                <li><strong>Grow Total Profit:</strong> Recommend safe price tweaks (≤10%) and meal bundles.</li>
+              </ul>
             </div>
-            <div class="card"><div class="card-header"><h3 class="card-title"><span>📊 Tracked Measures</span></h3></div>
-              <ul class="story-bullets"><li><strong>Revenue & Profit per Item:</strong> Net sales minus food production cost.</li><li><strong>Profit per ₹100 of Sales:</strong> How many rupees we keep from every ₹100 sold.</li><li><strong>Profit Given Away:</strong> Difference between full price and discounted bill.</li></ul>
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><span>📊 Tracked Measures</span></h3>
+              </div>
+              <ul class="story-bullets">
+                <li><strong>Revenue & Profit per Item:</strong> Net sales minus food production cost.</li>
+                <li><strong>Profit per ₹100 of Sales:</strong> How many rupees we keep from every ₹100 sold.</li>
+                <li><strong>Profit Given Away:</strong> Difference between full price and discounted bill.</li>
+              </ul>
             </div>
-            <div class="card"><div class="card-header"><h3 class="card-title"><span>🛡️ Rules & Limits</span></h3></div>
-              <ul class="story-bullets"><li><strong>2 Years of Orders:</strong> 14,070 orders (Nov 2024 – Nov 2026); delivery cost excluded.</li><li><strong>25% Discount Cap:</strong> Policy forbids discounts above 25%.</li><li><strong>10% Price Limit:</strong> Customers resist price jumps above 10%.</li></ul>
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><span>🛡️ Rules & Limits</span></h3>
+              </div>
+              <ul class="story-bullets">
+                <li><strong>2 Years of Orders:</strong> 14,070 orders (Nov 2024 – Nov 2026); delivery cost excluded.
+                </li>
+                <li><strong>25% Discount Cap:</strong> Policy forbids discounts above 25%.</li>
+                <li><strong>10% Price Limit:</strong> Customers resist price jumps above 10%.</li>
+              </ul>
             </div>
           </div>
           <div class="card" style="flex:1;">
-            <div class="card-header"><h3 class="card-title"><span>5 Questions Management Asked Us to Answer</span></h3></div>
+            <div class="card-header">
+              <h3 class="card-title"><span>5 Questions Management Asked Us to Answer</span></h3>
+            </div>
             <div class="grid-5-col">
-              <div class="kpi-card" style="cursor:pointer;" onclick="window.tbGoSlide(4)"><span class="kpi-label">Q1 & Q3 · Menu</span><strong style="font-size:12.5px;">Which items earn most vs sell a lot for little profit?</strong><span class="kpi-sub">Slide 5 →</span></div>
-              <div class="kpi-card kpi-amber" style="cursor:pointer;" onclick="window.tbGoSlide(5)"><span class="kpi-label">Q2 · Discounts</span><strong style="font-size:12.5px;">How do discounts hurt or help profit?</strong><span class="kpi-sub">Slide 6 →</span></div>
-              <div class="kpi-card kpi-green" style="cursor:pointer;" onclick="window.tbGoSlide(6)"><span class="kpi-label">Q4 · Pricing</span><strong style="font-size:12.5px;">Which items can take a price change safely?</strong><span class="kpi-sub">Slide 7 →</span></div>
-              <div class="kpi-card" style="cursor:pointer;" onclick="window.tbGoSlide(7)"><span class="kpi-label">Simulator</span><strong style="font-size:12.5px;">What happens if we adjust price & discount?</strong><span class="kpi-sub">Slide 8 →</span></div>
-              <div class="kpi-card kpi-red" style="cursor:pointer;" onclick="window.tbGoSlide(8)"><span class="kpi-label">Q5 · Bundles</span><strong style="font-size:12.5px;">Which Meal+Snack+Drink bundles lift profit?</strong><span class="kpi-sub">Slide 9 →</span></div>
+              <div class="kpi-card" style="cursor:pointer;" onclick="window.tbGoSlide(4)"><span class="kpi-label">Q1 &
+                  Q3 · Menu</span><strong style="font-size:12.5px;">Which items earn most vs sell a lot for little
+                  profit?</strong><span class="kpi-sub">Slide 5 →</span></div>
+              <div class="kpi-card kpi-amber" style="cursor:pointer;" onclick="window.tbGoSlide(5)"><span
+                  class="kpi-label">Q2 · Discounts</span><strong style="font-size:12.5px;">How do discounts hurt or help
+                  profit?</strong><span class="kpi-sub">Slide 6 →</span></div>
+              <div class="kpi-card kpi-green" style="cursor:pointer;" onclick="window.tbGoSlide(6)"><span
+                  class="kpi-label">Q4 · Pricing</span><strong style="font-size:12.5px;">Which items can take a price
+                  change safely?</strong><span class="kpi-sub">Slide 7 →</span></div>
+              <div class="kpi-card" style="cursor:pointer;" onclick="window.tbGoSlide(7)"><span
+                  class="kpi-label">Simulator</span><strong style="font-size:12.5px;">What happens if we adjust price &
+                  discount?</strong><span class="kpi-sub">Slide 8 →</span></div>
+              <div class="kpi-card kpi-red" style="cursor:pointer;" onclick="window.tbGoSlide(8)"><span
+                  class="kpi-label">Q5 · Bundles</span><strong style="font-size:12.5px;">Which Meal+Snack+Drink bundles
+                  lift profit?</strong><span class="kpi-sub">Slide 9 →</span></div>
             </div>
           </div>
         </section>
@@ -94,51 +164,182 @@
         <!-- SLIDE 2: EXECUTIVE SUMMARY -->
         <section class="slide" id="slide-2" data-slide="1">
           <div class="slide-header">
-            <div class="slide-title-row"><div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 02</span><h2 class="slide-title">Meals Drive Most Profit, While Deep Discounts Create Loss-Making Orders</h2></div><span class="hint-chip">Hover any card for plain-English meaning</span></div>
+            <div class="slide-title-row">
+              <div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 02</span>
+                <h2 class="slide-title">Meals Drive Most Profit, While Deep Discounts Create Loss-Making Orders</h2>
+              </div><span class="hint-chip">Hover any card for plain-English meaning</span>
+            </div>
             <p class="slide-headline">Live summary computed directly from 14,070 orders in tastybites_orders.csv.</p>
           </div>
           <div class="grid-6-col" id="s2-kpis"></div>
           <div class="grid-3-col" style="flex:1;">
-            <div class="card"><div class="card-header"><h3 class="card-title"><span data-term="marginTitle">Profit per ₹100 of Sales</span><span class="info-icon" data-info="Shows how many rupees TastyBites keeps as profit from every ₹100 of net sales.">i</span></h3><button class="card-action-btn btn-focus" data-chart="s2-gauge">Focus</button></div><div class="chart-container" id="s2-gauge"></div><div class="chart-insight" id="s2-ins-gauge"></div></div>
-            <div class="card"><div class="card-header"><h3 class="card-title"><span>Revenue Share by Category</span><span class="info-icon" data-info="Teal = Beverages, Amber = Snacks, Violet = Meals. Click a slice to focus.">i</span></h3><button class="card-action-btn btn-focus" data-chart="s2-donut">Focus</button></div><div class="chart-container" id="s2-donut"></div><div class="chart-insight" id="s2-ins-donut"></div></div>
-            <div class="card"><div class="card-header"><h3 class="card-title"><span>Key Takeaways From the Data</span></h3></div><ul class="story-bullets" id="s2-findings"></ul></div>
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><span data-term="marginTitle">Profit per ₹100 of Sales</span><span
+                    class="info-icon"
+                    data-info="Shows how many rupees TastyBites keeps as profit from every ₹100 of net sales.">i</span>
+                </h3><button class="card-action-btn btn-focus" data-chart="s2-gauge">Focus</button>
+              </div>
+              <div class="chart-container" id="s2-gauge"></div>
+              <div class="chart-insight" id="s2-ins-gauge"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><span>Revenue Share by Category</span><span class="info-icon"
+                    data-info="Teal = Beverages, Amber = Snacks, Violet = Meals. Click a slice to focus.">i</span></h3>
+                <button class="card-action-btn btn-focus" data-chart="s2-donut">Focus</button>
+              </div>
+              <div class="chart-container" id="s2-donut"></div>
+              <div class="chart-insight" id="s2-ins-donut"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><span>Key Takeaways From the Data</span></h3>
+              </div>
+              <ul class="story-bullets" id="s2-findings"></ul>
+            </div>
           </div>
         </section>
 
         <!-- SLIDE 3: OUR DATA -->
         <section class="slide" id="slide-3" data-slide="2">
           <div class="slide-header">
-            <div class="slide-title-row"><div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 03</span><h2 class="slide-title">Cleaning 703 Blank Discounts & 1,125 Messy Category Labels in JavaScript</h2></div><button class="card-action-btn" id="btn-s3-toggle">Switch Blank Discount Rule</button></div>
+            <div class="slide-title-row">
+              <div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 03</span>
+                <h2 class="slide-title">Cleaning 703 Blank Discounts & 1,125 Messy Category Labels</h2>
+              </div><button class="card-action-btn" id="btn-s3-toggle">Switch Blank Discount Rule</button>
+            </div>
             <p class="slide-headline">All 11 verified columns, raw-vs-clean counts, and 25% discount policy check.</p>
           </div>
           <div class="grid-4-col" id="s3-kpis"></div>
           <div class="grid-asymmetric" style="flex:1;">
-            <div class="card"><div class="card-header"><h3 class="card-title"><span>11 Verified Columns (Data Dictionary)</span></h3></div>
-              <div class="table-wrap" style="max-height:330px;"><table class="bi-table"><thead><tr><th>Column</th><th>Description</th><th>Type</th><th>Why It Matters</th></tr></thead><tbody>
-                <tr><td><code>OrderID</code></td><td>Unique transaction identifier</td><td>String</td><td>Checks duplicates (0 found)</td></tr>
-                <tr><td><code>OrderDate</code></td><td>Date of the order</td><td>DateTime</td><td>Tracks monthly & weekday trends</td></tr>
-                <tr><td><code>ProductID</code></td><td>Unique product code</td><td>String</td><td>Fixes messy Category labels reliably</td></tr>
-                <tr><td><code>ProductName</code></td><td>Name of the product (24 items)</td><td>String</td><td>Ranks best & worst dishes</td></tr>
-                <tr><td><code>Category</code></td><td>Beverages, Snacks, Meals</td><td>String</td><td>1,125 raw typos standardized</td></tr>
-                <tr><td><code>Quantity</code></td><td>Number of units sold</td><td>Integer</td><td>Measures items sold</td></tr>
-                <tr><td><code>UnitPrice</code></td><td>Price per unit (₹)</td><td>Float</td><td>Checks price changes & markups</td></tr>
-                <tr><td><code>CostPerUnit</code></td><td>Cost to produce item (₹)</td><td>Float</td><td>Calculates profit (excl. delivery)</td></tr>
-                <tr><td><code>Discount</code></td><td>Discount applied (%)</td><td>Float</td><td>703 blanks cleaned; max 25%</td></tr>
-                <tr><td><code>CustomerType</code></td><td>New / Returning</td><td>String</td><td>Checks who relies on offers</td></tr>
-                <tr><td><code>PaymentMode</code></td><td>Card / Cash / Wallet / UPI</td><td>String</td><td>Tracks bill value by tender</td></tr>
-              </tbody></table></div>
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><span>11 Verified Columns (Data Dictionary)</span></h3>
+              </div>
+              <div class="table-wrap" style="max-height:330px;">
+                <table class="bi-table">
+                  <thead>
+                    <tr>
+                      <th>Column</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Why It Matters</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>OrderID</code></td>
+                      <td>Unique transaction identifier</td>
+                      <td>String</td>
+                      <td>Checks duplicates (0 found)</td>
+                    </tr>
+                    <tr>
+                      <td><code>OrderDate</code></td>
+                      <td>Date of the order</td>
+                      <td>DateTime</td>
+                      <td>Tracks monthly & weekday trends</td>
+                    </tr>
+                    <tr>
+                      <td><code>ProductID</code></td>
+                      <td>Unique product code</td>
+                      <td>String</td>
+                      <td>Fixes messy Category labels reliably</td>
+                    </tr>
+                    <tr>
+                      <td><code>ProductName</code></td>
+                      <td>Name of the product (24 items)</td>
+                      <td>String</td>
+                      <td>Ranks best & worst dishes</td>
+                    </tr>
+                    <tr>
+                      <td><code>Category</code></td>
+                      <td>Beverages, Snacks, Meals</td>
+                      <td>String</td>
+                      <td>1,125 raw typos standardized</td>
+                    </tr>
+                    <tr>
+                      <td><code>Quantity</code></td>
+                      <td>Number of units sold</td>
+                      <td>Integer</td>
+                      <td>Measures items sold</td>
+                    </tr>
+                    <tr>
+                      <td><code>UnitPrice</code></td>
+                      <td>Price per unit (₹)</td>
+                      <td>Float</td>
+                      <td>Checks price changes & markups</td>
+                    </tr>
+                    <tr>
+                      <td><code>CostPerUnit</code></td>
+                      <td>Cost to produce item (₹)</td>
+                      <td>Float</td>
+                      <td>Calculates profit (excl. delivery)</td>
+                    </tr>
+                    <tr>
+                      <td><code>Discount</code></td>
+                      <td>Discount applied (%)</td>
+                      <td>Float</td>
+                      <td>703 blanks cleaned; max 25%</td>
+                    </tr>
+                    <tr>
+                      <td><code>CustomerType</code></td>
+                      <td>New / Returning</td>
+                      <td>String</td>
+                      <td>Checks who relies on offers</td>
+                    </tr>
+                    <tr>
+                      <td><code>PaymentMode</code></td>
+                      <td>Card / Cash / Wallet / UPI</td>
+                      <td>String</td>
+                      <td>Tracks bill value by tender</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
-            <div class="card"><div class="card-header"><h3 class="card-title"><span>Messy Category Variants Cleaned (1,125 Rows)</span><span class="info-icon" data-info="Raw CSV had lowercase, spaces, and singular typos like 'beverages' or 'Snack'. Cleaned to 3 standard categories.">i</span></h3><button class="card-action-btn btn-focus" data-chart="s3-clean-chart">Focus</button></div><div class="chart-container" id="s3-clean-chart"></div><div class="chart-insight" id="s3-ins-clean"></div></div>
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><span>Messy Category Variants Cleaned (1,125 Rows)</span><span class="info-icon"
+                    data-info="Raw CSV had lowercase, spaces, and singular typos like 'beverages' or 'Snack'. Cleaned to 3 standard categories.">i</span>
+                </h3><button class="card-action-btn btn-focus" data-chart="s3-clean-chart">Focus</button>
+              </div>
+              <div class="chart-container" id="s3-clean-chart"></div>
+              <div class="chart-insight" id="s3-ins-clean"></div>
+            </div>
           </div>
         </section>
 
         <!-- SLIDE 4: SALES & PROFIT DASHBOARD -->
         <section class="slide" id="slide-4" data-slide="3">
-          <div class="slide-header"><div class="slide-title-row"><div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 04</span><h2 class="slide-title">Sales Grew Over 2 Years, While Rising Costs Squeezed Profit per ₹100</h2></div><span class="hint-chip">Hover for month-to-month change</span></div><p class="slide-headline">Monthly sales, profit, category totals, and weekday/daypart patterns.</p></div>
+          <div class="slide-header">
+            <div class="slide-title-row">
+              <div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 04</span>
+                <h2 class="slide-title">Sales Grew Over 2 Years, While Rising Costs Squeezed Profit per ₹100</h2>
+              </div><span class="hint-chip">Hover for month-to-month change</span>
+            </div>
+            <p class="slide-headline">Monthly sales, profit, category totals, and weekday/daypart patterns.</p>
+          </div>
           <div class="analysis-layout">
             <div class="analysis-charts-col">
-              <div class="card"><div class="card-header"><h3 class="card-title"><span>Monthly Sales, Profit & Profit per ₹100 Trend</span><span class="info-icon" data-info="Violet = Sales, Green = Profit, Dashed line = Profit per ₹100 of sales.">i</span></h3><button class="card-action-btn btn-focus" data-chart="s4-trend">Focus</button></div><div class="chart-container" id="s4-trend"></div></div>
-              <div class="card"><div class="card-header"><h3 class="card-title"><span>Sales by Category & Daypart (Lunch vs Dinner)</span><span class="info-icon" data-info="Compares Beverages (Teal), Snacks (Amber), and Meals (Violet). Click any bar to focus.">i</span></h3><button class="card-action-btn btn-focus" data-chart="s4-cat">Focus</button></div><div class="chart-container" id="s4-cat"></div></div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><span>Monthly Sales, Profit & Profit per ₹100 Trend</span><span
+                      class="info-icon"
+                      data-info="Violet = Sales, Green = Profit, Dashed line = Profit per ₹100 of sales.">i</span></h3>
+                  <button class="card-action-btn btn-focus" data-chart="s4-trend">Focus</button>
+                </div>
+                <div class="chart-container" id="s4-trend"></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><span>Sales by Category & Daypart (Lunch vs Dinner)</span><span
+                      class="info-icon"
+                      data-info="Compares Beverages (Teal), Snacks (Amber), and Meals (Violet). Click any bar to focus.">i</span>
+                  </h3><button class="card-action-btn btn-focus" data-chart="s4-cat">Focus</button>
+                </div>
+                <div class="chart-container" id="s4-cat"></div>
+              </div>
             </div>
             <aside class="story-panel" id="s4-story"></aside>
           </div>
@@ -146,11 +347,36 @@
 
         <!-- SLIDE 5: BEST & WORST PRODUCTS (Q1, Q3) -->
         <section class="slide" id="slide-5" data-slide="4">
-          <div class="slide-header"><div class="slide-title-row"><div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 05 · Q1 & Q3</span><h2 class="slide-title">A Few Star Dishes Drive Most Profit While Popular Items Earn Almost Nothing</h2></div><div class="card-actions"><button class="card-action-btn" id="btn-s5-topbot">Show: Top 5 & Bottom 5</button><button class="card-action-btn" id="btn-s5-export">Export CSV</button></div></div><p class="slide-headline">Spotting "Stars", "Cash Cows", "Needs Fixing", and "Hidden Drains" across 24 items.</p></div>
+          <div class="slide-header">
+            <div class="slide-title-row">
+              <div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 05 · Q1 & Q3</span>
+                <h2 class="slide-title">A Few Star Dishes Drive Most Profit While Popular Items Earn Almost Nothing</h2>
+              </div>
+              <div class="card-actions"><button class="card-action-btn" id="btn-s5-topbot">Show: Top 5 & Bottom
+                  5</button><button class="card-action-btn" id="btn-s5-export">Export CSV</button></div>
+            </div>
+            <p class="slide-headline">Spotting "Stars", "Cash Cows", "Needs Fixing", and "Hidden Drains" across 24
+              items.</p>
+          </div>
           <div class="analysis-layout">
             <div class="analysis-charts-col">
-              <div class="card"><div class="card-header"><h3 class="card-title"><span>Top 5 vs Bottom 5 Products by Profit (₹)</span><span class="info-icon" data-info="Green = high-profit Stars; Red = Hidden Drains or low-profit items. Click a bar to focus that item.">i</span></h3><button class="card-action-btn btn-focus" data-chart="s5-rank">Focus</button></div><div class="chart-container" id="s5-rank"></div></div>
-              <div class="card"><div class="card-header"><h3 class="card-title"><span>Product Quadrant: Items Sold (X) vs Profit per ₹100 (Y)</span><span class="info-icon" data-info="Top-right = Stars; Top-left = Cash Cows; Bottom-right = Hidden Drains (sell a lot, earn little).">i</span></h3><button class="card-action-btn btn-focus" data-chart="s5-quad">Focus</button></div><div class="chart-container" id="s5-quad"></div></div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><span>Top 5 vs Bottom 5 Products by Profit (₹)</span><span class="info-icon"
+                      data-info="Green = high-profit Stars; Red = Hidden Drains or low-profit items. Click a bar to focus that item.">i</span>
+                  </h3><button class="card-action-btn btn-focus" data-chart="s5-rank">Focus</button>
+                </div>
+                <div class="chart-container" id="s5-rank"></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><span>Product Quadrant: Items Sold (X) vs Profit per ₹100 (Y)</span><span
+                      class="info-icon"
+                      data-info="Top-right = Stars; Top-left = Cash Cows; Bottom-right = Hidden Drains (sell a lot, earn little).">i</span>
+                  </h3><button class="card-action-btn btn-focus" data-chart="s5-quad">Focus</button>
+                </div>
+                <div class="chart-container" id="s5-quad"></div>
+              </div>
             </div>
             <aside class="story-panel" id="s5-story"></aside>
           </div>
@@ -158,11 +384,34 @@
 
         <!-- SLIDE 6: DISCOUNTS & PROFIT (Q2) -->
         <section class="slide" id="slide-6" data-slide="5">
-          <div class="slide-header"><div class="slide-title-row"><div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 06 · Q2</span><h2 class="slide-title">Discounts Above 15% Wipe Out Profit & Cause Orders Sold Below Cost</h2></div><span class="hint-chip">Policy Cap: Max 25% Discount</span></div><p class="slide-headline">Comparing profit per ₹100 and profit given away across discount bands.</p></div>
+          <div class="slide-header">
+            <div class="slide-title-row">
+              <div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 06 · Q2</span>
+                <h2 class="slide-title">Discounts Above 15% Wipe Out Profit & Cause Orders Sold Below Cost</h2>
+              </div><span class="hint-chip">Policy Cap: Max 25% Discount</span>
+            </div>
+            <p class="slide-headline">Comparing profit per ₹100 and profit given away across discount bands.</p>
+          </div>
           <div class="analysis-layout">
             <div class="analysis-charts-col">
-              <div class="card"><div class="card-header"><h3 class="card-title"><span>Profit per ₹100 & Profit Given Away by Discount Band</span><span class="info-icon" data-info="Bars show Profit per ₹100 of sales; line shows total profit given away. Dashed mark = 25% policy cap.">i</span></h3><button class="card-action-btn btn-focus" data-chart="s6-disc">Focus</button></div><div class="chart-container" id="s6-disc"></div></div>
-              <div class="card"><div class="card-header"><h3 class="card-title"><span>Products Where Discounts Cause Money-Losing Orders</span><span class="info-icon" data-info="Shows items with orders sold below production cost when discounted.">i</span></h3><button class="card-action-btn btn-focus" data-chart="s6-loss">Focus</button></div><div class="chart-container" id="s6-loss"></div></div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><span>Profit per ₹100 & Profit Given Away by Discount Band</span><span
+                      class="info-icon"
+                      data-info="Bars show Profit per ₹100 of sales; line shows total profit given away. Dashed mark = 25% policy cap.">i</span>
+                  </h3><button class="card-action-btn btn-focus" data-chart="s6-disc">Focus</button>
+                </div>
+                <div class="chart-container" id="s6-disc"></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><span>Products Where Discounts Cause Money-Losing Orders</span><span
+                      class="info-icon"
+                      data-info="Shows items with orders sold below production cost when discounted.">i</span></h3>
+                  <button class="card-action-btn btn-focus" data-chart="s6-loss">Focus</button>
+                </div>
+                <div class="chart-container" id="s6-loss"></div>
+              </div>
             </div>
             <aside class="story-panel" id="s6-story"></aside>
           </div>
@@ -170,11 +419,32 @@
 
         <!-- SLIDE 7: PRICING OPPORTUNITIES (Q4) -->
         <section class="slide" id="slide-7" data-slide="6">
-          <div class="slide-header"><div class="slide-title-row"><div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 07 · Q4</span><h2 class="slide-title">Same-Month Before/After Price Tests Spot Safe Price Increases (≤10%)</h2></div><span class="hint-chip">Indicative same-calendar-month evidence</span></div><p class="slide-headline">Comparing same calendar months before vs after historical price changes (respecting the 10% limit).</p></div>
+          <div class="slide-header">
+            <div class="slide-title-row">
+              <div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 07 · Q4</span>
+                <h2 class="slide-title">Same-Month Before/After Price Tests Spot Safe Price Increases (≤10%)</h2>
+              </div><span class="hint-chip">Indicative same-calendar-month evidence</span>
+            </div>
+            <p class="slide-headline">Comparing same calendar months before vs after historical price changes
+              (respecting the 10% limit).</p>
+          </div>
           <div class="analysis-layout">
             <div class="analysis-charts-col">
-              <div class="card"><div class="card-header"><h3 class="card-title"><span>Price Sensitivity Classification Across Menu Items</span><span class="info-icon" data-info="Green = Price-resilient (volume held steady after price rise); Amber = Somewhat sensitive; Red = Price-sensitive.">i</span></h3><button class="card-action-btn btn-focus" data-chart="s7-price">Focus</button></div><div class="chart-container" id="s7-price"></div></div>
-              <div class="card"><div class="card-header"><h3 class="card-title"><span>Before vs After Same-Month Evidence Table</span></h3></div><div class="table-wrap" id="s7-table"></div></div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><span>Price Sensitivity Classification Across Menu Items</span><span
+                      class="info-icon"
+                      data-info="Green = Price-resilient (volume held steady after price rise); Amber = Somewhat sensitive; Red = Price-sensitive.">i</span>
+                  </h3><button class="card-action-btn btn-focus" data-chart="s7-price">Focus</button>
+                </div>
+                <div class="chart-container" id="s7-price"></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><span>Before vs After Same-Month Evidence Table</span></h3>
+                </div>
+                <div class="table-wrap" id="s7-table"></div>
+              </div>
             </div>
             <aside class="story-panel" id="s7-story"></aside>
           </div>
@@ -182,18 +452,49 @@
 
         <!-- SLIDE 8: PRICE & DISCOUNT SIMULATOR -->
         <section class="slide" id="slide-8" data-slide="7">
-          <div class="slide-header"><div class="slide-title-row"><div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 08 · SIMULATOR</span><h2 class="slide-title">Price & Discount Simulator: Test Safe Price Tweaks & Discount Caps</h2></div><button class="card-action-btn" id="btn-sim-reset">Reset</button></div><p class="slide-headline">Indicative scenario tool (not a forecast). Red zone warns when price change exceeds ±10%.</p></div>
+          <div class="slide-header">
+            <div class="slide-title-row">
+              <div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 08 · SIMULATOR</span>
+                <h2 class="slide-title">Price & Discount Simulator: Test Safe Price Tweaks & Discount Caps</h2>
+              </div><button class="card-action-btn" id="btn-sim-reset">Reset</button>
+            </div>
+            <p class="slide-headline">Indicative scenario tool (not a forecast). Red zone warns when price change
+              exceeds ±10%.</p>
+          </div>
           <div class="analysis-layout">
             <div class="analysis-charts-col">
-              <div class="card"><div class="card-header"><h3 class="card-title"><span>Scenario Controls</span></h3><span id="sim-warn-badge" class="badge-pill badge-green">Within 10% Safe Limit</span></div>
-                <div class="grid-3-col">
-                  <div><label style="font-size:11.5px;font-weight:700;">Product or Category</label><select class="slicer-select" id="sim-target"><option value="ALL">All Menu Items</option><option value="Meals">Meals</option><option value="Beverages">Beverages</option><option value="Snacks">Snacks</option></select></div>
-                  <div><label style="font-size:11.5px;font-weight:700;">Price Change (-15% to +15%)</label><input type="range" id="sim-price" min="-15" max="15" step="1" value="5" style="width:100%;"><div style="font-size:11.5px;font-weight:700;" id="sim-price-val">+5%</div></div>
-                  <div><label style="font-size:11.5px;font-weight:700;">Max Discount Cap (0–25%)</label><input type="range" id="sim-cap" min="0" max="25" step="5" value="15" style="width:100%;"><div style="font-size:11.5px;font-weight:700;" id="sim-cap-val">Max 15%</div></div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><span>Scenario Controls</span></h3><span id="sim-warn-badge"
+                    class="badge-pill badge-green">Within 10% Safe Limit</span>
                 </div>
-                <p style="font-size:11px; color:var(--text-dim);">Indicative assumptions: assumes -0.6 volume sensitivity per +1% price rise (sharper above +10%) and caps discounts at the chosen limit.</p>
+                <div class="grid-3-col">
+                  <div><label style="font-size:11.5px;font-weight:700;">Product or Category</label><select
+                      class="slicer-select" id="sim-target">
+                      <option value="ALL">All Menu Items</option>
+                      <option value="Meals">Meals</option>
+                      <option value="Beverages">Beverages</option>
+                      <option value="Snacks">Snacks</option>
+                    </select></div>
+                  <div><label style="font-size:11.5px;font-weight:700;">Price Change (-15% to +15%)</label><input
+                      type="range" id="sim-price" min="-15" max="15" step="1" value="5" style="width:100%;">
+                    <div style="font-size:11.5px;font-weight:700;" id="sim-price-val">+5%</div>
+                  </div>
+                  <div><label style="font-size:11.5px;font-weight:700;">Max Discount Cap (0–25%)</label><input
+                      type="range" id="sim-cap" min="0" max="25" step="5" value="15" style="width:100%;">
+                    <div style="font-size:11.5px;font-weight:700;" id="sim-cap-val">Max 15%</div>
+                  </div>
+                </div>
+                <p style="font-size:11px; color:var(--text-dim);">Indicative assumptions: assumes -0.6 volume
+                  sensitivity per +1% price rise (sharper above +10%) and caps discounts at the chosen limit.</p>
               </div>
-              <div class="card"><div class="card-header"><h3 class="card-title"><span>Before vs Simulated Sales & Profit (₹)</span></h3><button class="card-action-btn btn-focus" data-chart="s8-sim">Focus</button></div><div class="chart-container" id="s8-sim"></div></div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><span>Before vs Simulated Sales & Profit (₹)</span></h3><button
+                    class="card-action-btn btn-focus" data-chart="s8-sim">Focus</button>
+                </div>
+                <div class="chart-container" id="s8-sim"></div>
+              </div>
             </div>
             <aside class="story-panel" id="s8-story"></aside>
           </div>
@@ -201,18 +502,41 @@
 
         <!-- SLIDE 9: PROMOTIONS & BUNDLES (Q5) -->
         <section class="slide" id="slide-9" data-slide="8">
-          <div class="slide-header"><div class="slide-title-row"><div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 09 · Q5</span><h2 class="slide-title">Meal + Snack + Beverage Bundles Lift Profit per Order Without Deep Cuts</h2></div><span class="hint-chip">Note: Each order holds 1 item; bundles use category profit logic</span></div><p class="slide-headline">Interactive bundle builder comparing combined profit vs separate purchases and break-even lift.</p></div>
+          <div class="slide-header">
+            <div class="slide-title-row">
+              <div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 09 · Q5</span>
+                <h2 class="slide-title">Meal + Snack + Beverage Bundles Lift Profit per Order Without Deep Cuts</h2>
+              </div><span class="hint-chip">Note: Each order holds 1 item; bundles use category profit logic</span>
+            </div>
+            <p class="slide-headline">Interactive bundle builder comparing combined profit vs separate purchases and
+              break-even lift.</p>
+          </div>
           <div class="analysis-layout">
             <div class="analysis-charts-col">
-              <div class="card"><div class="card-header"><h3 class="card-title"><span>Bundle Builder (1 Meal + 1 Snack + 1 Beverage)</span></h3></div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><span>Bundle Builder (1 Meal + 1 Snack + 1 Beverage)</span></h3>
+                </div>
                 <div class="grid-4-col">
-                  <div><label style="font-size:11px;font-weight:700;">Meal</label><select class="slicer-select" id="bnd-meal"></select></div>
-                  <div><label style="font-size:11px;font-weight:700;">Snack</label><select class="slicer-select" id="bnd-snack"></select></div>
-                  <div><label style="font-size:11px;font-weight:700;">Beverage</label><select class="slicer-select" id="bnd-bev"></select></div>
-                  <div><label style="font-size:11px;font-weight:700;">Bundle Discount (≤25%)</label><input type="range" id="bnd-disc" min="0" max="25" step="5" value="10" style="width:100%;"><div style="font-size:11px;font-weight:700;" id="bnd-disc-val">10% off</div></div>
+                  <div><label style="font-size:11px;font-weight:700;">Meal</label><select class="slicer-select"
+                      id="bnd-meal"></select></div>
+                  <div><label style="font-size:11px;font-weight:700;">Snack</label><select class="slicer-select"
+                      id="bnd-snack"></select></div>
+                  <div><label style="font-size:11px;font-weight:700;">Beverage</label><select class="slicer-select"
+                      id="bnd-bev"></select></div>
+                  <div><label style="font-size:11px;font-weight:700;">Bundle Discount (≤25%)</label><input type="range"
+                      id="bnd-disc" min="0" max="25" step="5" value="10" style="width:100%;">
+                    <div style="font-size:11px;font-weight:700;" id="bnd-disc-val">10% off</div>
+                  </div>
                 </div>
               </div>
-              <div class="card"><div class="card-header"><h3 class="card-title"><span>Separate Purchase vs Bundle Profit Comparison (₹)</span></h3><button class="card-action-btn btn-focus" data-chart="s9-bundle">Focus</button></div><div class="chart-container" id="s9-bundle"></div></div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><span>Separate Purchase vs Bundle Profit Comparison (₹)</span></h3><button
+                    class="card-action-btn btn-focus" data-chart="s9-bundle">Focus</button>
+                </div>
+                <div class="chart-container" id="s9-bundle"></div>
+              </div>
             </div>
             <aside class="story-panel" id="s9-story"></aside>
           </div>
@@ -220,11 +544,31 @@
 
         <!-- SLIDE 10: CUSTOMER & PAYMENT MIX -->
         <section class="slide" id="slide-10" data-slide="9">
-          <div class="slide-header"><div class="slide-title-row"><div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 10</span><h2 class="slide-title">Returning Customers & UPI Orders Deliver Steady Profit With Lower Discounts</h2></div><span class="hint-chip">Click any bar to filter</span></div><p class="slide-headline">Comparing discount reliance, average bill value, and profit across Customer Types and Payment Modes.</p></div>
+          <div class="slide-header">
+            <div class="slide-title-row">
+              <div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 10</span>
+                <h2 class="slide-title">Returning Customers & UPI Orders Deliver Steady Profit With Lower Discounts</h2>
+              </div><span class="hint-chip">Click any bar to filter</span>
+            </div>
+            <p class="slide-headline">Comparing discount reliance, average bill value, and profit across Customer Types
+              and Payment Modes.</p>
+          </div>
           <div class="analysis-layout">
             <div class="analysis-charts-col">
-              <div class="card"><div class="card-header"><h3 class="card-title"><span>Customer Type: Average Bill Value & Discount Given</span></h3><button class="card-action-btn btn-focus" data-chart="s10-cust">Focus</button></div><div class="chart-container" id="s10-cust"></div></div>
-              <div class="card"><div class="card-header"><h3 class="card-title"><span>Payment Mode: Sales & Profit per ₹100</span></h3><button class="card-action-btn btn-focus" data-chart="s10-pay">Focus</button></div><div class="chart-container" id="s10-pay"></div></div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><span>Customer Type: Average Bill Value & Discount Given</span></h3><button
+                    class="card-action-btn btn-focus" data-chart="s10-cust">Focus</button>
+                </div>
+                <div class="chart-container" id="s10-cust"></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><span>Payment Mode: Sales & Profit per ₹100</span></h3><button
+                    class="card-action-btn btn-focus" data-chart="s10-pay">Focus</button>
+                </div>
+                <div class="chart-container" id="s10-pay"></div>
+              </div>
             </div>
             <aside class="story-panel" id="s10-story"></aside>
           </div>
@@ -232,54 +576,191 @@
 
         <!-- SLIDE 11: ROADMAP -->
         <section class="slide" id="slide-11" data-slide="10">
-          <div class="slide-header"><div class="slide-title-row"><div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 11</span><h2 class="slide-title">Profit Roadmap: 30-Day Quick Wins vs 3–6 Month Pricing Moves</h2></div></div><p class="slide-headline">Concrete Monday-morning actions with expected profit impact, owners, and timelines.</p></div>
-          <div class="grid-2-col" style="flex:1;">
-            <div class="card"><div class="card-header"><h3 class="card-title"><span>⚡ Quick Wins (0–30 Days)</span></h3><span class="badge-pill badge-green">Immediate Profit</span></div>
-              <div class="table-wrap" style="max-height:none;"><table class="bi-table"><thead><tr><th>Action</th><th>Expected Impact</th><th>Owner & Timeline</th></tr></thead><tbody>
-                <tr><td><strong>Cap discount on Veg Burger Meal &amp; Cold Coffee at 10%</strong></td><td>Stop below-cost orders</td><td>Pricing Lead · Week 1</td></tr>
-                <tr><td><strong>Cap sitewide single-item discounts at 15%</strong></td><td>Recover ₹15L–₹25L profit</td><td>Growth Team · Week 2</td></tr>
-                <tr><td><strong>Promote high-margin Beverages on app checkout</strong></td><td>Lift bill margin +1.5 pp</td><td>Product PM · Week 3–4</td></tr>
-              </tbody></table></div>
+          <div class="slide-header">
+            <div class="slide-title-row">
+              <div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 11</span>
+                <h2 class="slide-title">Profit Roadmap: 30-Day Quick Wins vs 3–6 Month Pricing Moves</h2>
+              </div>
             </div>
-            <div class="card"><div class="card-header"><h3 class="card-title"><span>🚀 Long-Term Moves (3–6 Months)</span></h3><span class="badge-pill badge-violet">Structural</span></div>
-              <div class="table-wrap" style="max-height:none;"><table class="bi-table"><thead><tr><th>Initiative</th><th>Expected Impact</th><th>Owner & Timeline</th></tr></thead><tbody>
-                <tr><td><strong>Launch Meal + Snack + Drink combos (10% off)</strong></td><td>Lift average bill value +25%</td><td>Menu &amp; Ops · Month 2–3</td></tr>
-                <tr><td><strong>Apply +5% to +8% price lift on resilient Stars</strong></td><td>+₹20L+ pure bottom line</td><td>Finance &amp; Pricing · Month 3–4</td></tr>
-                <tr><td><strong>Standardize POS category tags &amp; discount logs</strong></td><td>Zero messy data going forward</td><td>Data Eng · Month 4–6</td></tr>
-              </tbody></table></div>
+            <p class="slide-headline">Concrete Monday-morning actions with expected profit impact, owners, and
+              timelines.</p>
+          </div>
+          <div class="grid-2-col" style="flex:1;">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><span>⚡ Quick Wins (0–30 Days)</span></h3><span
+                  class="badge-pill badge-green">Immediate Profit</span>
+              </div>
+              <div class="table-wrap" style="max-height:none;">
+                <table class="bi-table">
+                  <thead>
+                    <tr>
+                      <th>Action</th>
+                      <th>Expected Impact</th>
+                      <th>Owner & Timeline</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Cap discount on Veg Burger Meal &amp; Cold Coffee at 10%</strong></td>
+                      <td>Stop below-cost orders</td>
+                      <td>Pricing Lead · Week 1</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Cap sitewide single-item discounts at 15%</strong></td>
+                      <td>Recover ₹15L–₹25L profit</td>
+                      <td>Growth Team · Week 2</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Promote high-margin Beverages on app checkout</strong></td>
+                      <td>Lift bill margin +1.5 pp</td>
+                      <td>Product PM · Week 3–4</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><span>🚀 Long-Term Moves (3–6 Months)</span></h3><span
+                  class="badge-pill badge-violet">Structural</span>
+              </div>
+              <div class="table-wrap" style="max-height:none;">
+                <table class="bi-table">
+                  <thead>
+                    <tr>
+                      <th>Initiative</th>
+                      <th>Expected Impact</th>
+                      <th>Owner & Timeline</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Launch Meal + Snack + Drink combos (10% off)</strong></td>
+                      <td>Lift average bill value +25%</td>
+                      <td>Menu &amp; Ops · Month 2–3</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Apply +5% to +8% price lift on resilient Stars</strong></td>
+                      <td>+₹20L+ pure bottom line</td>
+                      <td>Finance &amp; Pricing · Month 3–4</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Standardize POS category tags &amp; discount logs</strong></td>
+                      <td>Zero messy data going forward</td>
+                      <td>Data Eng · Month 4–6</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </section>
 
         <!-- SLIDE 12: FINAL RECOMMENDATIONS & ASSUMPTIONS -->
         <section class="slide" id="slide-12" data-slide="11">
-          <div class="slide-header"><div class="slide-title-row"><div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 12 · CLOSING</span><h2 class="slide-title">Final Prioritized Recommendations & Explicit Assumptions</h2></div><button class="card-action-btn" id="btn-s12-export">Export Action CSV</button></div><p class="slide-headline">Top 5 profit actions linked directly to the 9 assumptions they rely on.</p></div>
-          <div class="closing-layout">
-            <div class="card"><div class="card-header"><h3 class="card-title"><span>Top 5 Prioritized Actions</span></h3></div>
-              <div class="table-wrap" style="max-height:none;"><table class="bi-table"><thead><tr><th>Action</th><th>Why / Evidence</th><th>Expected Impact</th><th>Risk</th><th>Success Measure</th><th>Timeline & Links</th></tr></thead><tbody>
-                <tr><td><strong>1. Cap discounts on low-margin items at 10%</strong></td><td>20–25% discounts trigger below-cost orders</td><td>+₹12L–₹18L profit</td><td>Slight order dip</td><td>0 below-cost orders</td><td>0–15d · [A1, A3, A4]</td></tr>
-                <tr><td><strong>2. Replace 20–25% promos with 15% cap</strong></td><td>High markdowns cut profit per ₹100 sharply</td><td>+₹18L–₹28L profit</td><td>Promo backlash</td><td>Margin &gt;45%</td><td>0–30d · [A1, A4, A9]</td></tr>
-                <tr><td><strong>3. Launch Meal+Snack+Drink Bundles (10% off)</strong></td><td>Combines Meals with high-margin Drinks</td><td>+20%–30% bill profit</td><td>Lower add-on rate</td><td>Bundle attach %</td><td>1–3m · [A7, A8]</td></tr>
-                <tr><td><strong>4. Raise price +5–8% on resilient items</strong></td><td>Same-month before/after volume held steady</td><td>+₹15L–₹22L profit</td><td>Customer pushback</td><td>Volume drop &lt;3%</td><td>2–4m · [A5, A6, A7]</td></tr>
-                <tr><td><strong>5. Fix POS category &amp; blank discount logging</strong></td><td>1,125 typos &amp; 703 blank discounts in raw CSV</td><td>Clean live reporting</td><td>POS setup time</td><td>0% messy labels</td><td>1–2m · [A1, A2]</td></tr>
-              </tbody></table></div>
+          <div class="slide-header">
+            <div class="slide-title-row">
+              <div class="slide-title-wrap"><span class="slide-num-pill">SLIDE 12 · CLOSING</span>
+                <h2 class="slide-title">Final Prioritized Recommendations & Explicit Assumptions</h2>
+              </div>
+              <div class="card-actions" style="display:flex;gap:8px;align-items:center;">
+                <button class="card-action-btn" id="btn-s12-export">Export Action CSV</button>
+                <button class="card-action-btn" id="btn-s12-download-report" style="background:var(--color-accent);color:#FFFFFF;border-color:var(--color-accent);">Download Report (PDF)</button>
+              </div>
             </div>
-            <div class="card"><div class="card-header"><h3 class="card-title"><span>Assumptions Behind These Actions</span></h3></div>
+            <p class="slide-headline">Top 5 profit actions linked directly to the 9 assumptions they rely on.</p>
+          </div>
+          <div class="closing-layout">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><span>Top 5 Prioritized Actions</span></h3>
+              </div>
+              <div class="table-wrap" style="max-height:none;">
+                <table class="bi-table">
+                  <thead>
+                    <tr>
+                      <th>Action</th>
+                      <th>Why / Evidence</th>
+                      <th>Expected Impact</th>
+                      <th>Risk</th>
+                      <th>Success Measure</th>
+                      <th>Timeline & Links</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>1. Cap discounts on low-margin items at 10%</strong></td>
+                      <td>20–25% discounts trigger below-cost orders</td>
+                      <td>+₹12L–₹18L profit</td>
+                      <td>Slight order dip</td>
+                      <td>0 below-cost orders</td>
+                      <td>0–15d · [A1, A3, A4]</td>
+                    </tr>
+                    <tr>
+                      <td><strong>2. Replace 20–25% promos with 15% cap</strong></td>
+                      <td>High markdowns cut profit per ₹100 sharply</td>
+                      <td>+₹18L–₹28L profit</td>
+                      <td>Promo backlash</td>
+                      <td>Margin &gt;45%</td>
+                      <td>0–30d · [A1, A4, A9]</td>
+                    </tr>
+                    <tr>
+                      <td><strong>3. Launch Meal+Snack+Drink Bundles (10% off)</strong></td>
+                      <td>Combines Meals with high-margin Drinks</td>
+                      <td>+20%–30% bill profit</td>
+                      <td>Lower add-on rate</td>
+                      <td>Bundle attach %</td>
+                      <td>1–3m · [A7, A8]</td>
+                    </tr>
+                    <tr>
+                      <td><strong>4. Raise price +5–8% on resilient items</strong></td>
+                      <td>Same-month before/after volume held steady</td>
+                      <td>+₹15L–₹22L profit</td>
+                      <td>Customer pushback</td>
+                      <td>Volume drop &lt;3%</td>
+                      <td>2–4m · [A5, A6, A7]</td>
+                    </tr>
+                    <tr>
+                      <td><strong>5. Fix POS category &amp; blank discount logging</strong></td>
+                      <td>1,125 typos &amp; 703 blank discounts in raw CSV</td>
+                      <td>Clean live reporting</td>
+                      <td>POS setup time</td>
+                      <td>0% messy labels</td>
+                      <td>1–2m · [A1, A2]</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><span>Assumptions Behind These Actions</span></h3>
+              </div>
               <div style="display:flex; flex-direction:column; gap:5px; font-size:11.5px;">
-                <div class="assumption-item"><strong>[A1] Blank Discounts:</strong> 703 blank discounts treated as 0% by default.</div>
-                <div class="assumption-item"><strong>[A2] Category Cleaning:</strong> 1,125 variants mapped cleanly by <code>ProductID</code> prefix.</div>
-                <div class="assumption-item"><strong>[A3] Profit Scope:</strong> Profit = Revenue − Food Cost (delivery cost excluded).</div>
+                <div class="assumption-item"><strong>[A1] Blank Discounts:</strong> 703 blank discounts treated as 0% by
+                  default.</div>
+                <div class="assumption-item"><strong>[A2] Category Cleaning:</strong> 1,125 variants mapped cleanly by
+                  <code>ProductID</code> prefix.</div>
+                <div class="assumption-item"><strong>[A3] Profit Scope:</strong> Profit = Revenue − Food Cost (delivery
+                  cost excluded).</div>
                 <div class="assumption-item"><strong>[A4] 25% Policy Cap:</strong> No discounts allowed above 25%.</div>
-                <div class="assumption-item"><strong>[A5] 10% Price Sensitivity Limit:</strong> Customers resist price rises above 10%.</div>
-                <div class="assumption-item"><strong>[A6] Price Test Limits:</strong> Same-month before/after tests are indicative, not causal proof.</div>
-                <div class="assumption-item"><strong>[A7] Simulator &amp; [A8] Bundle Logic:</strong> Each order has 1 SKU; bundles use category margin math.</div>
-                <div class="assumption-item"><strong>[A9] Dataset Scope:</strong> 2-year sample (14,070 orders); correlation ≠ causation.</div>
+                <div class="assumption-item"><strong>[A5] 10% Price Sensitivity Limit:</strong> Customers resist price
+                  rises above 10%.</div>
+                <div class="assumption-item"><strong>[A6] Price Test Limits:</strong> Same-month before/after tests are
+                  indicative, not causal proof.</div>
+                <div class="assumption-item"><strong>[A7] Simulator &amp; [A8] Bundle Logic:</strong> Each order has 1
+                  SKU; bundles use category margin math.</div>
+                <div class="assumption-item"><strong>[A9] Dataset Scope:</strong> 2-year sample (14,070 orders);
+                  correlation ≠ causation.</div>
               </div>
             </div>
           </div>
           <div class="closing-banner">
-            <span><strong>What we still don't know:</strong> Delivery fees, courier costs, and multi-item basket co-occurrence are outside this dataset.</span>
-            <span><strong>Closing Message:</strong> Capping deep discounts on low-margin items and bundling high-margin drinks lifts TastyBites profit immediately.</span>
+            <span><strong>What we still don't know:</strong> Delivery fees, courier costs, and multi-item basket
+              co-occurrence are outside this dataset.</span>
+            <span><strong>Closing Message:</strong> Capping deep discounts on low-margin items and bundling high-margin
+              drinks lifts TastyBites profit immediately.</span>
           </div>
         </section>
 
@@ -288,32 +769,126 @@
 
     <!-- FOOTER -->
     <footer id="app-footer">
-      <div class="footer-left"><button class="nav-btn" id="btn-prev-slide">← Prev</button><span id="footer-slide-indicator" style="font-size:12px; font-weight:700;">Slide 1 / 12</span><button class="nav-btn" id="btn-next-slide">Next →</button></div>
-      <div class="footer-center"><div class="slide-dots" id="slide-dots"></div></div>
-      <div class="footer-right"><span style="font-size:11px; color:var(--text-dim);">Keys: ←/→ · 1-9 · M Meet · F Full · G Grid · N Notes · D Diag · ? Help</span></div>
+      <div class="footer-left"><button class="nav-btn" id="btn-prev-slide">← Prev</button><span
+          id="footer-slide-indicator" style="font-size:12px; font-weight:700;">Slide 1 / 12</span><button
+          class="nav-btn" id="btn-next-slide">Next →</button></div>
+      <div class="footer-center">
+        <div class="slide-dots" id="slide-dots"></div>
+      </div>
+      <div class="footer-right"><span style="font-size:11px; color:var(--text-dim);">Keys: ←/→ · 1-9 · M Meet · F Full ·
+          G Grid · N Notes · D Diag · ? Help</span></div>
     </footer>
   </div>
 
   <div id="bx-floating-tooltip" role="tooltip"></div>
   <div id="meeting-spotlight"></div>
 
-  <aside class="side-drawer" id="speaker-notes-drawer"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>📝 Presenter Script & Q&A</strong><button class="modal-close-btn" id="btn-close-notes">×</button></div><div id="speaker-notes-body" style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--text-muted);line-height:1.5;"></div></aside>
-  <aside class="side-drawer" id="diagnostics-drawer"><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:var(--color-accent);">🩺 Chart Diagnostics</strong><button class="modal-close-btn" id="btn-close-diag">×</button></div><div id="diagnostics-body" style="display:flex;flex-direction:column;gap:8px;font-size:12px;"></div></aside>
+  <aside class="side-drawer" id="speaker-notes-drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><strong>📝 Presenter Script &
+        Q&A</strong><button class="modal-close-btn" id="btn-close-notes">×</button></div>
+    <div id="speaker-notes-body"
+      style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--text-muted);line-height:1.5;"></div>
+  </aside>
+  <aside class="side-drawer" id="diagnostics-drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><strong
+        style="color:var(--color-accent);">🩺 Chart Diagnostics</strong><button class="modal-close-btn"
+        id="btn-close-diag">×</button></div>
+    <div id="diagnostics-body" style="display:flex;flex-direction:column;gap:8px;font-size:12px;"></div>
+  </aside>
 
-  <div class="modal-overlay" id="glossary-modal"><div class="modal-card" style="max-width:650px;"><div class="modal-header"><h3 style="font-size:16px;font-weight:800;">📖 Plain-English Glossary</h3><button class="modal-close-btn" id="btn-close-glossary">×</button></div><div class="modal-body"><table class="bi-table"><thead><tr><th>Plain Term</th><th>Analyst Name</th><th>Meaning & Example</th></tr></thead><tbody>
-    <tr><td><strong>Profit from every ₹100</strong></td><td>Profit Margin %</td><td>How many ₹ we keep per ₹100 of sales after food cost.</td></tr>
-    <tr><td><strong>Average bill value</strong></td><td>AOV</td><td>Average net bill per order across all items.</td></tr>
-    <tr><td><strong>Profit given away</strong></td><td>Discount Impact</td><td>Difference between full menu price and discounted bill.</td></tr>
-    <tr><td><strong>Hidden drains</strong></td><td>Low-margin volume items</td><td>Items that sell heavily but earn very little profit per ₹100.</td></tr>
-    <tr><td><strong>How sales react to price</strong></td><td>Price Elasticity</td><td>Whether unit sales stay steady or drop after a price increase.</td></tr>
-  </tbody></table></div></div></div>
+  <div class="modal-overlay" id="glossary-modal">
+    <div class="modal-card" style="max-width:650px;">
+      <div class="modal-header">
+        <h3 style="font-size:16px;font-weight:800;">📖 Plain-English Glossary</h3><button class="modal-close-btn"
+          id="btn-close-glossary">×</button>
+      </div>
+      <div class="modal-body">
+        <table class="bi-table">
+          <thead>
+            <tr>
+              <th>Plain Term</th>
+              <th>Analyst Name</th>
+              <th>Meaning & Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Profit from every ₹100</strong></td>
+              <td>Profit Margin %</td>
+              <td>How many ₹ we keep per ₹100 of sales after food cost.</td>
+            </tr>
+            <tr>
+              <td><strong>Average bill value</strong></td>
+              <td>AOV</td>
+              <td>Average net bill per order across all items.</td>
+            </tr>
+            <tr>
+              <td><strong>Profit given away</strong></td>
+              <td>Discount Impact</td>
+              <td>Difference between full menu price and discounted bill.</td>
+            </tr>
+            <tr>
+              <td><strong>Hidden drains</strong></td>
+              <td>Low-margin volume items</td>
+              <td>Items that sell heavily but earn very little profit per ₹100.</td>
+            </tr>
+            <tr>
+              <td><strong>How sales react to price</strong></td>
+              <td>Price Elasticity</td>
+              <td>Whether unit sales stay steady or drop after a price increase.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 
-  <div class="modal-overlay" id="focus-modal"><div class="modal-card"><div class="modal-header"><h3 id="focus-modal-title">Expanded Chart</h3><button class="modal-close-btn" id="btn-close-focus">×</button></div><div class="modal-body"><div id="focus-chart-container"></div></div></div></div>
-  <div class="modal-overlay" id="overview-modal"><div class="modal-card"><div class="modal-header"><h3>Slide Overview (12 Slides)</h3><button class="modal-close-btn" id="btn-close-overview">×</button></div><div class="modal-body"><div class="overview-grid" id="overview-grid"></div></div></div></div>
-  <div class="modal-overlay" id="tour-modal"><div class="modal-card" style="max-width:520px;"><div class="modal-header"><h3 id="tour-step-title">Welcome to TastyBites Insights</h3><button class="modal-close-btn" id="btn-close-tour">×</button></div><div class="modal-body"><p id="tour-step-desc" style="line-height:1.5;color:var(--text-muted);"></p><div style="display:flex;justify-content:space-between;align-items:center;"><span id="tour-step-counter" style="font-size:12px;font-weight:700;color:var(--color-accent);">Step 1 of 4</span><div style="display:flex;gap:8px;"><button class="nav-btn" id="btn-tour-skip">Skip</button><button class="hdr-btn primary" id="btn-tour-next">Next →</button></div></div></div></div></div>
-  <div id="fallback-loader"><div class="drop-zone"><h2>Load TastyBites Dataset</h2><p style="color:var(--text-muted);font-size:13px;">Select <code>tastybites_orders.csv</code> locally — nothing is uploaded anywhere.</p><input type="file" id="manual-csv-input" accept=".csv" style="margin:0 auto;"></div></div>
+  <div class="modal-overlay" id="focus-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="focus-modal-title">Expanded Chart</h3><button class="modal-close-btn" id="btn-close-focus">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="focus-chart-container"></div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="overview-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Slide Overview (12 Slides)</h3><button class="modal-close-btn" id="btn-close-overview">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="overview-grid" id="overview-grid"></div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="tour-modal">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="modal-header">
+        <h3 id="tour-step-title">Welcome to TastyBites Insights</h3><button class="modal-close-btn"
+          id="btn-close-tour">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="tour-step-desc" style="line-height:1.5;color:var(--text-muted);"></p>
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span id="tour-step-counter"
+            style="font-size:12px;font-weight:700;color:var(--color-accent);">Step 1 of 4</span>
+          <div style="display:flex;gap:8px;"><button class="nav-btn" id="btn-tour-skip">Skip</button><button
+              class="hdr-btn primary" id="btn-tour-next">Next →</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="fallback-loader">
+    <div class="drop-zone">
+      <h2>Load TastyBites Dataset</h2>
+      <p style="color:var(--text-muted);font-size:13px;">Select <code>tastybites_orders.csv</code> locally — nothing is
+        uploaded anywhere.</p><input type="file" id="manual-csv-input" accept=".csv" style="margin:0 auto;">
+    </div>
+  </div>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
+
 </html>

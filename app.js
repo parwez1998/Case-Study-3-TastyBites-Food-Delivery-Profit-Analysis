@@ -778,6 +778,19 @@
     };
     document.getElementById('btn-s5-export').onclick = () => exportCSV('tastybites_products.csv', [...groupBy(getFiltered(), r => r.ProductName).values()]);
     document.getElementById('btn-s12-export').onclick = () => exportCSV('tastybites_filtered_orders.csv', getFiltered());
+    const dlReportBtn = document.getElementById('btn-s12-download-report');
+    if (dlReportBtn) {
+      dlReportBtn.onclick = () => {
+        const pdfUrl = './TastyBites_Product_Pricing_Profitability_Report.pdf';
+        const a = document.createElement('a');
+        a.href = pdfUrl;
+        a.download = 'TastyBites_Product_Pricing_Profitability_Report.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.open(pdfUrl, '_blank', 'noopener');
+      };
+    }
 
     document.getElementById('sim-target').onchange = e => { state.sim.target = e.target.value; renderSlide8(getFiltered()); };
     document.getElementById('sim-price').oninput = e => { state.sim.pricePct = Number(e.target.value); document.getElementById('sim-price-val').textContent = `${state.sim.pricePct >= 0 ? '+' : ''}${state.sim.pricePct}%`; renderSlide8(getFiltered()); };
